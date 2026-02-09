@@ -8,14 +8,14 @@ const PILL_SVG = (
   </svg>
 );
 
-function Logo({ small = false }: { small?: boolean }) {
-  const size = small ? 18 : 20;
+const LOGO_DEFAULT = "/pillo-logo-default.png";
+const LOGO_DARK = "/pillo-logo-dark.png";
+
+function Logo({ small = false, theme }: { small?: boolean; theme: "light" | "dark" }) {
+  const src = theme === "dark" ? LOGO_DARK : LOGO_DEFAULT;
   return (
-    <div className={small ? "footer-logo-icon" : "navbar-logo-icon"}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={size} height={size}>
-        <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
-        <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
-      </svg>
+    <div className={small ? "footer-logo-icon" : "navbar-logo-icon"} aria-hidden>
+      <img src={src} alt="" className="logo-img" width={small ? 32 : 36} height={small ? 32 : 36} />
     </div>
   );
 }
@@ -65,6 +65,34 @@ function BellIcon() {
   );
 }
 
+function MailIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
+      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+      <polyline points="22,6 12,13 2,6" />
+    </svg>
+  );
+}
+
+function CopyIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
+      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+    </svg>
+  );
+}
+
+function CheckIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
+      <polyline points="20 6 9 17 4 12" />
+    </svg>
+  );
+}
+
+const CONTACT_EMAIL = "hello@pillo.app";
+
 const NAV_LINKS = [
   { id: "home", label: "Home", href: "#home" },
   { id: "features", label: "Features", href: "#features" },
@@ -109,6 +137,29 @@ function setTheme(value: "light" | "dark") {
 export default function App() {
   const [theme, setThemeState] = useState<"light" | "dark">("light");
   const [activeSection, setActiveSection] = useState<string>("home");
+  const [emailCopied, setEmailCopied] = useState(false);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(CONTACT_EMAIL);
+      setEmailCopied(true);
+      setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = CONTACT_EMAIL;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        setEmailCopied(true);
+        setTimeout(() => setEmailCopied(false), 2000);
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+  };
 
   useEffect(() => {
     const t = getTheme();
@@ -145,12 +196,7 @@ export default function App() {
       <header className="navbar">
         <div className="container">
           <a href="#home" className="navbar-logo" aria-label="Pillo home">
-            <div className="navbar-logo-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={20} height={20}>
-                <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
-                <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
-              </svg>
-            </div>
+            <Logo theme={theme} />
             Pillo
           </a>
           <nav className="navbar-links">
@@ -236,11 +282,8 @@ export default function App() {
               <div className="cta-deco cta-deco-1" aria-hidden />
               <div className="cta-deco cta-deco-2" aria-hidden />
               <div className="cta-content">
-                <div className="cta-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
-                    <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
-                    <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
-                  </svg>
+                <div className="cta-icon cta-icon-logo">
+                  <img src={theme === "dark" ? LOGO_DARK : LOGO_DEFAULT} alt="" width={40} height={40} />
                 </div>
                 <h2 className="cta-title">Start tracking today</h2>
                 <p className="cta-subtitle">
@@ -257,12 +300,28 @@ export default function App() {
         <footer className="footer">
           <div className="container">
             <a href="#home" className="footer-logo" aria-label="Pillo home">
-              <Logo small />
+              <Logo small theme={theme} />
               Pillo
             </a>
             <div className="footer-links">
               <a href="#">Terms of Use</a>
               <a href="#">Privacy Policy</a>
+              <div className="footer-email">
+                <span className="footer-email-icon" aria-hidden>
+                  <MailIcon />
+                </span>
+                <span className="footer-email-label">Email:</span>
+                <span className="footer-email-text">{CONTACT_EMAIL}</span>
+                <button
+                  type="button"
+                  className={`footer-email-copy ${emailCopied ? "copied" : ""}`}
+                  onClick={copyEmail}
+                  aria-label="Copy email address"
+                  title={emailCopied ? "Copied!" : "Copy email"}
+                >
+                  {emailCopied ? <CheckIcon /> : <CopyIcon />}
+                </button>
+              </div>
             </div>
             <p className="footer-copy">© 2026 Pillo. Your health, simplified.</p>
           </div>
