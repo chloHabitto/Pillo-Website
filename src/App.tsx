@@ -195,7 +195,9 @@ export default function App() {
               </div>
             </div>
             <div className="hero-mockup-wrap">
-              <div className="hero-mockup">Pillo App Preview</div>
+              <div className="hero-mockup">
+                <img src="/Home-screen.png" alt="Pillo app home screen" className="hero-mockup-img" />
+              </div>
               <div className="hero-mascot" aria-hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
                   <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
