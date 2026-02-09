@@ -1,88 +1,271 @@
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from "react-router-dom";
-import Today from "./pages/Today";
-import PillBox from "./pages/PillBox";
-import History from "./pages/History";
-import Account from "./pages/Account";
+import { useEffect, useState } from "react";
+import "./styles.css";
 
-function NavIconCalendar() {
+const PILL_SVG = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+    <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
+  </svg>
+);
+
+function Logo({ small = false }: { small?: boolean }) {
+  const size = small ? 18 : 20;
+  return (
+    <div className={small ? "footer-logo-icon" : "navbar-logo-icon"}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={size} height={size}>
+        <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+        <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
+      </svg>
+    </div>
+  );
+}
+
+function SunIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-      <line x1="16" y1="2" x2="16" y2="6" />
-      <line x1="8" y1="2" x2="8" y2="6" />
-      <line x1="3" y1="10" x2="21" y2="10" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
     </svg>
   );
 }
 
-function NavIconPill() {
+function MoonIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10.5 10.5L13.5 13.5" />
-      <path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z" />
-      <path d="M8 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z" />
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
     </svg>
   );
 }
 
-function NavIconClock() {
+function BarChartIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <line x1="12" y1="20" x2="12" y2="10" />
+      <line x1="18" y1="20" x2="18" y2="4" />
+      <line x1="6" y1="20" x2="6" y2="16" />
+    </svg>
+  );
+}
+
+function ClockIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
+      <path d="M12 6v6l4 2" />
     </svg>
   );
 }
 
-function NavIconUser() {
+function BellIcon() {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-      <circle cx="12" cy="7" r="4" />
+      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
     </svg>
   );
 }
 
-function BottomNav() {
-  const location = useLocation();
-  const isActive = (path: string) => location.pathname === path;
+const NAV_LINKS = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "features", label: "Features", href: "#features" },
+  { id: "cta", label: "Get Started", href: "#cta" },
+];
 
-  return (
-    <nav className="bottom-nav" role="navigation">
-      <NavLink to="/" className={`nav-link ${isActive("/") ? "active" : ""}`} end>
-        <NavIconCalendar />
-        Today
-      </NavLink>
-      <NavLink to="/pillbox" className={`nav-link ${isActive("/pillbox") ? "active" : ""}`}>
-        <NavIconPill />
-        PillBox
-      </NavLink>
-      <NavLink to="/history" className={`nav-link ${isActive("/history") ? "active" : ""}`}>
-        <NavIconClock />
-        History
-      </NavLink>
-      <NavLink to="/account" className={`nav-link ${isActive("/account") ? "active" : ""}`}>
-        <NavIconUser />
-        Account
-      </NavLink>
-    </nav>
-  );
+const FEATURES = [
+  {
+    icon: PILL_SVG,
+    title: "Your Daily Doses, Simplified",
+    desc: "See all your medications at a glance, organized by morning, afternoon, and evening schedules.",
+  },
+  {
+    icon: <BarChartIcon />,
+    title: "Combine Any Pill Strengths",
+    desc: "Easily manage different dosages and combine pill strengths to match your prescription exactly.",
+  },
+  {
+    icon: <ClockIcon />,
+    title: "Track What You Have",
+    desc: "Keep a running inventory of your medications so you never run out unexpectedly.",
+  },
+  {
+    icon: <BellIcon />,
+    title: "Never Miss a Dose",
+    desc: "Smart reminders that adapt to your schedule and keep you on track with your health routine.",
+  },
+];
+
+function getTheme(): "light" | "dark" {
+  if (typeof document === "undefined") return "light";
+  const stored = localStorage.getItem("pillo-theme") as "light" | "dark" | null;
+  if (stored === "dark" || stored === "light") return stored;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+function setTheme(value: "light" | "dark") {
+  localStorage.setItem("pillo-theme", value);
+  document.documentElement.setAttribute("data-theme", value);
 }
 
 export default function App() {
+  const [theme, setThemeState] = useState<"light" | "dark">("light");
+  const [activeSection, setActiveSection] = useState<string>("home");
+
+  useEffect(() => {
+    const t = getTheme();
+    setThemeState(t);
+    document.documentElement.setAttribute("data-theme", t);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          const id = e.target.id;
+          if (id) setActiveSection(id);
+        }
+      },
+      { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
+    );
+    ["home", "features", "cta"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleTheme = () => {
+    const next = theme === "light" ? "dark" : "light";
+    setThemeState(next);
+    setTheme(next);
+  };
+
   return (
-    <BrowserRouter>
-      <div className="app-layout">
-        <main style={{ flex: 1 }}>
-          <Routes>
-            <Route path="/" element={<Today />} />
-            <Route path="/pillbox" element={<PillBox />} />
-            <Route path="/history" element={<History />} />
-            <Route path="/account" element={<Account />} />
-          </Routes>
-        </main>
-        <BottomNav />
-      </div>
-    </BrowserRouter>
+    <>
+      <header className="navbar">
+        <div className="container">
+          <a href="#home" className="navbar-logo" aria-label="Pillo home">
+            <div className="navbar-logo-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={20} height={20}>
+                <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+                <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
+              </svg>
+            </div>
+            Pillo
+          </a>
+          <nav className="navbar-links">
+            {NAV_LINKS.map(({ id, label, href }) => (
+              <a key={id} href={href} className={activeSection === id ? "active" : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="navbar-actions">
+            <button type="button" className="navbar-theme-btn" onClick={toggleTheme} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>
+              {theme === "light" ? <SunIcon /> : <MoonIcon />}
+            </button>
+            <a href="#cta" className="navbar-download">
+              Download
+            </a>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" className="hero">
+          <div className="container">
+            <div>
+              <div className="hero-badge">
+                <span className="hero-badge-dot" aria-hidden />
+                Your daily health companion
+              </div>
+              <h1 className="hero-title">
+                Your Daily Doses, <strong>Simplified</strong>
+              </h1>
+              <p className="hero-subtitle">
+                Never miss a dose again. Pillo helps you track medications, combine pill strengths, and stay on top of your health — effortlessly.
+              </p>
+              <div className="hero-buttons">
+                <a href="#cta" className="hero-btn-primary">
+                  Download Free
+                </a>
+                <a href="#features" className="hero-btn-secondary">
+                  Learn More
+                </a>
+              </div>
+            </div>
+            <div className="hero-mockup-wrap">
+              <div className="hero-mockup">Pillo App Preview</div>
+              <div className="hero-mascot" aria-hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
+                  <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+                  <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="features" className="features">
+          <div className="container">
+            <div className="features-header">
+              <h2 className="features-title">
+                Everything you need to <strong>stay healthy</strong>
+              </h2>
+              <p className="features-subtitle">
+                Simple, powerful tools designed to make medication management stress-free.
+              </p>
+            </div>
+            <div className="features-grid">
+              {FEATURES.map((f) => (
+                <article key={f.title} className="feature-card">
+                  <div className="feature-icon">{f.icon}</div>
+                  <h3 className="feature-title">{f.title}</h3>
+                  <p className="feature-desc">{f.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="cta" className="cta">
+          <div className="container">
+            <div className="cta-card">
+              <div className="cta-deco cta-deco-1" aria-hidden />
+              <div className="cta-deco cta-deco-2" aria-hidden />
+              <div className="cta-content">
+                <div className="cta-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
+                    <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
+                    <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
+                  </svg>
+                </div>
+                <h2 className="cta-title">Start tracking today</h2>
+                <p className="cta-subtitle">
+                  Join thousands who trust Pillo to manage their daily medications. Free to download, easy to love.
+                </p>
+                <a href="#" className="cta-btn">
+                  Get Pillo Free
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <footer className="footer">
+          <div className="container">
+            <a href="#home" className="footer-logo" aria-label="Pillo home">
+              <Logo small />
+              Pillo
+            </a>
+            <div className="footer-links">
+              <a href="#">Terms of Use</a>
+              <a href="#">Privacy Policy</a>
+            </div>
+            <p className="footer-copy">© 2026 Pillo. Your health, simplified.</p>
+          </div>
+        </footer>
+      </main>
+    </>
   );
 }
