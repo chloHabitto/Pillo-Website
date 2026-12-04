@@ -387,7 +387,7 @@ export default function App() {
                 </div>
                 <h2 className="cta-title">Start tracking today</h2>
                 <p className="cta-subtitle">
-                  Join thousands who trust Pillo to manage their daily medications. Free to download, easy to love.
+                  Everything you need to stay on your medication routine, in one simple app. Free to download, easy to use.
                 </p>
                 <a href="#" className="cta-btn">
                   Get Pillo Free
