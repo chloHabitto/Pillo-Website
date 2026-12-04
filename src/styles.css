@@ -4,6 +4,10 @@
   --fg: hsl(215, 25%, 15%);
   --primary: hsl(210, 80%, 55%);
   --primary-fg: #fff;
+  /* Fill for buttons with white text: 4.8:1 with #fff (--primary is only 3.5:1). */
+  --primary-button: hsl(210, 80%, 45%);
+  /* Text on always-light surfaces such as the CTA button. Same in both modes. */
+  --ink-on-light: hsl(215, 25%, 15%);
   --secondary: hsl(210, 60%, 95%);
   --secondary-fg: hsl(210, 80%, 40%);
   --muted: hsl(215, 15%, 50%);
@@ -200,7 +204,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   padding: 0.5rem 1.25rem;
   border-radius: 9999px;
-  background: var(--primary);
+  background: var(--primary-button);
   color: var(--primary-fg);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -212,7 +216,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .navbar-download:hover {
-  filter: brightness(1.05);
+  filter: brightness(0.95);
 }
 
 /* ========== Mobile menu (below 768 px) ========== */
@@ -354,7 +358,7 @@ h1, h2, h3, h4, h5, h6 {
   min-height: 48px;
   margin-top: 0.75rem;
   border-radius: 9999px;
-  background: var(--primary);
+  background: var(--primary-button);
   color: var(--primary-fg);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -475,7 +479,7 @@ h1, h2, h3, h4, h5, h6 {
   align-items: center;
   padding: 0.75rem 2rem;
   border-radius: 9999px;
-  background: var(--primary);
+  background: var(--primary-button);
   color: var(--primary-fg);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 600;
@@ -488,7 +492,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-btn-primary:hover {
-  filter: brightness(1.05);
+  filter: brightness(0.95);
 }
 
 .hero-btn-secondary {
@@ -770,7 +774,7 @@ h1, h2, h3, h4, h5, h6 {
   padding: 0.75rem 2rem;
   border-radius: 9999px;
   background: white;
-  color: var(--fg);
+  color: var(--ink-on-light);
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   font-weight: 700;
   font-size: 1rem;
