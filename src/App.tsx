@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./styles.css";
 import Legal from "./pages/Legal";
 import { CONTACT_EMAIL, asset, routeFromHash, type Route } from "./site";
@@ -90,6 +90,19 @@ function CheckIcon() {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
       <polyline points="20 6 9 17 4 12" />
     </svg>
+  );
+}
+
+function ThemeToggle({ theme, onToggle, className = "" }: { theme: "light" | "dark"; onToggle: () => void; className?: string }) {
+  return (
+    <button
+      type="button"
+      className={`navbar-theme-btn ${className}`.trim()}
+      onClick={onToggle}
+      aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
+    >
+      {theme === "light" ? <SunIcon /> : <MoonIcon />}
+    </button>
   );
 }
 
@@ -203,6 +216,35 @@ export default function App() {
     return () => observer.disconnect();
   }, [route]);
 
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Mobile menu: Escape closes and returns focus, the page under it does not scroll,
+  // and widening past the breakpoint closes it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    const wide = window.matchMedia("(min-width: 768px)");
+    const onWide = () => wide.matches && setMenuOpen(false);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document.addEventListener("keydown", onKey);
+    wide.addEventListener("change", onWide);
+    menuRef.current?.querySelector<HTMLElement>("a, button")?.focus({ preventScroll: true });
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", onKey);
+      wide.removeEventListener("change", onWide);
+    };
+  }, [menuOpen]);
+
+  useEffect(() => setMenuOpen(false), [route]);
+
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
     setThemeState(next);
@@ -225,15 +267,51 @@ export default function App() {
             ))}
           </nav>
           <div className="navbar-actions">
-            <button type="button" className="navbar-theme-btn" onClick={toggleTheme} aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}>
-              {theme === "light" ? <SunIcon /> : <MoonIcon />}
-            </button>
-            <a href="#cta" className="navbar-download">
+            <ThemeToggle theme={theme} onToggle={toggleTheme} className="navbar-theme-desktop" />
+            <a href="#cta" className="navbar-download" onClick={() => setMenuOpen(false)}>
               Download
             </a>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              className={`navbar-menu-btn${menuOpen ? " open" : ""}`}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              onClick={() => setMenuOpen((open) => !open)}
+            >
+              <span />
+              <span />
+              <span />
+            </button>
           </div>
         </div>
       </header>
+
+      <div className={`mobile-menu-backdrop${menuOpen ? " open" : ""}`} aria-hidden onClick={() => setMenuOpen(false)} />
+      <div id="mobile-menu" ref={menuRef} className={`mobile-menu${menuOpen ? " open" : ""}`} aria-hidden={!menuOpen}>
+        <div className="container">
+          <nav className="mobile-menu-links" aria-label="Main">
+            {NAV_LINKS.map(({ id, label, href }) => (
+              <a
+                key={id}
+                href={href}
+                className={!route && activeSection === id ? "active" : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div className="mobile-menu-row">
+            <span>{theme === "light" ? "Light mode" : "Dark mode"}</span>
+            <ThemeToggle theme={theme} onToggle={toggleTheme} />
+          </div>
+          <a href="#cta" className="mobile-menu-download" onClick={() => setMenuOpen(false)}>
+            Download
+          </a>
+        </div>
+      </div>
 
       <main>
         {route ? (
