@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Finder duplicates ("styles 2.css")
+* [0-9].*
