@@ -203,8 +203,9 @@ const PAGES: Record<Route, Page> = {
     title: "Support",
     intro: (
       <p>
-        Need help? Email <Mail /> and include your iPhone model and iOS version. You can also write from the app: Account → Help
-        &amp; Support → Email Support.
+        Need help? Email <Mail />{" "}
+        and include your iPhone model and iOS version. You can also write from the app: Account → Help &amp; Support →
+        Email Support.
       </p>
     ),
     sections: [

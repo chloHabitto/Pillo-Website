@@ -927,10 +927,17 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 500;
 }
 
-.footer-email-text {
+.footer-email-text,
+.footer-links a.footer-email-text {
   color: var(--fg);
   font-size: 0.875rem;
   font-weight: 500;
+  padding: 0;
+  text-decoration: none;
+}
+
+.footer-links a.footer-email-text:hover {
+  text-decoration: underline;
 }
 
 .footer-email-copy {

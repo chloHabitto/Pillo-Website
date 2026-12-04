@@ -1,7 +1,7 @@
 // One place for the site's public details. Swap these when the custom domain exists.
 
-/** Placeholder until the domain is owned. Used on every page and in the app. */
-export const CONTACT_EMAIL = "support@pillo.app";
+/** Support address. Used in the footer, on every page, and in the app (LegalLinks.supportEmail). */
+export const CONTACT_EMAIL = "pillo.app.support@gmail.com";
 
 /** Pages reached through the hash router: #/privacy, #/terms, #/support. */
 export const ROUTES = ["privacy", "terms", "support"] as const;

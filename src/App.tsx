@@ -417,7 +417,7 @@ export default function App() {
                   <MailIcon />
                 </span>
                 <span className="footer-email-label">Email:</span>
-                <span className="footer-email-text">{CONTACT_EMAIL}</span>
+                <a className="footer-email-text" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
                 <button
                   type="button"
                   className={`footer-email-copy ${emailCopied ? "copied" : ""}`}
