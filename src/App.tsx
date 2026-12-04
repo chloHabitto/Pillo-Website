@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import "./styles.css";
+import Legal from "./pages/Legal";
+import { CONTACT_EMAIL, asset, routeFromHash, type Route } from "./site";
 
 const PILL_SVG = (
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -8,8 +10,8 @@ const PILL_SVG = (
   </svg>
 );
 
-const LOGO_DEFAULT = "/pillo-logo-default.png";
-const LOGO_DARK = "/pillo-logo-dark.png";
+const LOGO_DEFAULT = asset("pillo-logo-default.png");
+const LOGO_DARK = asset("pillo-logo-dark.png");
 
 function Logo({ small = false, theme }: { small?: boolean; theme: "light" | "dark" }) {
   const src = theme === "dark" ? LOGO_DARK : LOGO_DEFAULT;
@@ -91,8 +93,6 @@ function CheckIcon() {
   );
 }
 
-const CONTACT_EMAIL = "hello@pillo.app";
-
 const NAV_LINKS = [
   { id: "home", label: "Home", href: "#home" },
   { id: "features", label: "Features", href: "#features" },
@@ -138,6 +138,24 @@ export default function App() {
   const [theme, setThemeState] = useState<"light" | "dark">("light");
   const [activeSection, setActiveSection] = useState<string>("home");
   const [emailCopied, setEmailCopied] = useState(false);
+  const [route, setRoute] = useState<Route | null>(() => routeFromHash(window.location.hash));
+
+  useEffect(() => {
+    const onHash = () => {
+      const next = routeFromHash(window.location.hash);
+      setRoute(next);
+      if (next) window.scrollTo(0, 0);
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // Coming back from a page to #features etc.: the section exists only after the home page renders.
+  useEffect(() => {
+    if (route) return;
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView();
+  }, [route]);
 
   const copyEmail = async () => {
     try {
@@ -183,7 +201,7 @@ export default function App() {
       if (el) observer.observe(el);
     });
     return () => observer.disconnect();
-  }, []);
+  }, [route]);
 
   const toggleTheme = () => {
     const next = theme === "light" ? "dark" : "light";
@@ -201,7 +219,7 @@ export default function App() {
           </a>
           <nav className="navbar-links">
             {NAV_LINKS.map(({ id, label, href }) => (
-              <a key={id} href={href} className={activeSection === id ? "active" : undefined}>
+              <a key={id} href={href} className={!route && activeSection === id ? "active" : undefined}>
                 {label}
               </a>
             ))}
@@ -218,6 +236,10 @@ export default function App() {
       </header>
 
       <main>
+        {route ? (
+          <Legal route={route} />
+        ) : (
+        <>
         <section id="home" className="hero">
           <div className="container">
             <div>
@@ -242,7 +264,7 @@ export default function App() {
             </div>
             <div className="hero-mockup-wrap">
               <div className="hero-mockup">
-                <img src="/Home-screen.png" alt="Pillo app home screen" className="hero-mockup-img" />
+                <img src={asset("Home-screen.png")} alt="Pillo app home screen" className="hero-mockup-img" />
               </div>
               <div className="hero-mascot" aria-hidden>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
@@ -297,6 +319,9 @@ export default function App() {
           </div>
         </section>
 
+        </>
+        )}
+
         <footer className="footer">
           <div className="container">
             <a href="#home" className="footer-logo" aria-label="Pillo home">
@@ -304,8 +329,9 @@ export default function App() {
               Pillo
             </a>
             <div className="footer-links">
-              <a href="#">Terms of Use</a>
-              <a href="#">Privacy Policy</a>
+              <a href="#/terms">Terms of Use</a>
+              <a href="#/privacy">Privacy Policy</a>
+              <a href="#/support">Support</a>
               <div className="footer-email">
                 <span className="footer-email-icon" aria-hidden>
                   <MailIcon />

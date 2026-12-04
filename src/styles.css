@@ -742,3 +742,83 @@ h1, h2, h3, h4, h5, h6 {
   font-size: 0.875rem;
   margin: 0;
 }
+
+/* ========== Legal & support pages ========== */
+.legal {
+  padding: 3rem 0 5rem;
+  background: var(--feature-gradient);
+}
+
+.legal-container {
+  max-width: 760px;
+}
+
+.legal-back {
+  display: inline-block;
+  margin-bottom: 1.5rem;
+  color: var(--secondary-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.legal-back:hover {
+  text-decoration: underline;
+}
+
+.legal-title {
+  font-size: 2.25rem;
+}
+
+@media (min-width: 768px) {
+  .legal-title {
+    font-size: 3rem;
+  }
+}
+
+.legal-updated {
+  margin: 0 0 2rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.legal-intro {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.legal-section {
+  margin-top: 1rem;
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--card-fg);
+}
+
+.legal-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+}
+
+.legal-section p,
+.legal-section ul {
+  margin: 0 0 0.75rem;
+  line-height: 1.65;
+}
+
+.legal-section > :last-child {
+  margin-bottom: 0;
+}
+
+.legal-section ul {
+  padding-left: 1.25rem;
+}
+
+.legal-section li + li {
+  margin-top: 0.375rem;
+}
+
+.legal a:not(.legal-back) {
+  color: var(--secondary-fg);
+}
