@@ -329,9 +329,11 @@ export default function App() {
               Pillo
             </a>
             <div className="footer-links">
-              <a href="#/terms">Terms of Use</a>
-              <a href="#/privacy">Privacy Policy</a>
-              <a href="#/support">Support</a>
+              <nav className="footer-nav" aria-label="Legal and support">
+                <a href="#/terms">Terms of Use</a>
+                <a href="#/privacy">Privacy Policy</a>
+                <a href="#/support">Support</a>
+              </nav>
               <div className="footer-email">
                 <span className="footer-email-icon" aria-hidden>
                   <MailIcon />
