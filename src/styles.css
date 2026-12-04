@@ -15,6 +15,11 @@
   --radius: 0.75rem;
   --hero-gradient: linear-gradient(135deg, hsl(210 60% 97%) 0%, hsl(210 80% 92%) 100%);
   --feature-gradient: linear-gradient(180deg, hsl(210 60% 97%) 0%, hsl(0 0% 100%) 100%);
+  /* Subtle fills in the text colour, so controls read the same in light and dark. */
+  --fill-subtle: color-mix(in srgb, var(--fg) 10%, transparent);
+  --fill-subtle-hover: color-mix(in srgb, var(--fg) 16%, transparent);
+  --fill-subtle-press: color-mix(in srgb, var(--fg) 22%, transparent);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 [data-theme="dark"] {
@@ -157,21 +162,32 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .navbar-theme-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
-  background: var(--card-bg);
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 9999px;
+  border: none;
+  background: var(--fill-subtle);
   color: var(--fg);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s, transform 0.15s;
 }
 
 .navbar-theme-btn:hover {
-  background: var(--secondary);
+  background: var(--fill-subtle-hover);
+}
+
+.navbar-theme-btn:active {
+  background: var(--fill-subtle-press);
+  transform: scale(0.95);
+}
+
+.navbar-theme-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .navbar-theme-btn svg {
