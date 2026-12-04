@@ -684,7 +684,7 @@ h1, h2, h3, h4, h5, h6 {
 .cta-card {
   position: relative;
   border-radius: 1.5rem;
-  background: var(--primary);
+  background: var(--primary-button);
   padding: 3rem 1.5rem;
   text-align: center;
   overflow: hidden;
@@ -760,7 +760,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .cta-subtitle {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--primary-fg);
   font-size: 1rem;
   margin-bottom: 1.5rem;
   max-width: 36rem;
