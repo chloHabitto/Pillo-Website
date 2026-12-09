@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Design reference for the home page redesign (Dec 2026). Not used by the build. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pillo home — design reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+body{margin:0;background:#F3F5F8}
+a{color:#2A6FBF}a:hover{color:#1F5799}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:56px}
+.txt{flex:1 1 420px;min-width:0}
+.pic{flex:1 1 360px;display:flex;justify-content:center;position:relative}
+.phone{width:250px;max-width:100%;height:auto;aspect-ratio:836/1752;flex:none;align-self:flex-start;object-fit:contain;filter:drop-shadow(0 30px 40px rgba(16,24,40,.16))}
+</style>
+</head><body>
+<div style="font-family: Inter, -apple-system, system-ui, sans-serif; color: #17202B; background: #F3F5F8; letter-spacing: -0.01em">
+
+<header style="position: sticky; top: 0; z-index: 5; background: rgba(243,245,248,.88); backdrop-filter: blur(14px); border-bottom: 1px solid #E4E8EE">
+<div class="wrap" style="display: flex; align-items: center; gap: 24px; height: 68px">
+<a href="#home" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #17202B; font-weight: 800; font-size: 20px"><img src="../public/pillo-logo-default.png" alt="" width="34" height="34" style="border-radius: 9px">Pillo</a>
+<nav aria-label="Main" style="display: flex; gap: 28px; margin-left: auto; font-size: 15px; font-weight: 500; flex-wrap: wrap">
+<a href="#features" style="color: #4E5D7A; text-decoration: none">Features</a>
+<a href="#privacy" style="color: #4E5D7A; text-decoration: none">Privacy</a>
+<a href="#support" style="color: #4E5D7A; text-decoration: none">Support</a>
+</nav>
+<a href="#get" style="background: #17202B; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 11px 18px; border-radius: 999px">Download</a>
+</div>
+</header>
+
+<section id="home" style="padding: 56px 0 40px">
+<div class="wrap">
+<div class="row" style="background: linear-gradient(140deg, #D9E8F8 0%, #FFFFFF 58%, #EAF6F1 100%); border: 1px solid #E4E8EE; border-radius: 40px; padding: 64px 56px 0; overflow: hidden; align-items: flex-end">
+<div class="txt" style="padding-bottom: 64px">
+<p style="margin: 0 0 18px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #2A6FBF">FOR MEDICINES AND VITAMINS</p>
+<h1 style="margin: 0; font-size: 60px; line-height: 1.04; font-weight: 800; letter-spacing: -0.035em">Your daily doses,<br>made simple.</h1>
+<p style="margin: 22px 0 0; font-size: 19px; line-height: 1.5; color: #4E5D7A; max-width: 480px">See what to take today, log a dose in one tap, and keep everything you take in one calm place. With a few friendly faces along the way.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 32px">
+<a href="#get" style="background: #2A6FBF; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 26px; border-radius: 16px">Download on the App Store</a>
+<a href="#features" style="background: #FFFFFF; color: #17202B; text-decoration: none; font-weight: 600; font-size: 17px; padding: 16px 24px; border-radius: 16px; border: 1px solid #E4E8EE">See how it works</a>
+</div>
+<p style="margin: 16px 0 0; font-size: 14px; color: #5B6676">Free to download · iPhone</p>
+</div>
+<div class="pic" style="min-height: 560px">
+<img class="phone" src="../public/screens/today.png" alt="Pillo Today screen: Up next card with Take and Skip, then the rest of today" style="width: 320px; margin-bottom: -150px; align-self: flex-end">
+<img src="../public/characters/cast.png" alt="" aria-hidden="true" style="position: absolute; left: -20px; bottom: 0; width: 300px; max-width: 70%">
+</div>
+</div>
+</div>
+</section>
+
+<section aria-label="Promises" style="padding: 8px 0 40px">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 24px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A6FBF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b style="font-size: 17px; font-weight: 700">No streaks, no guilt</b><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #5B6676">Skipped is skipped, not failed. Tomorrow counts too.</p></div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 24px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A6FBF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><div><b style="font-size: 17px; font-weight: 700">Private by default</b><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #5B6676">No ads, ever. Your data stays yours.</p></div></div>
+<div style="background: #FFFFFF; border: 1px solid #E4E8EE; border-radius: 24px; padding: 22px 24px; display: flex; gap: 14px; align-items: flex-start"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2A6FBF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 2px"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><b style="font-size: 17px; font-weight: 700">Set up in a minute</b><p style="margin: 4px 0 0; font-size: 15px; line-height: 1.45; color: #5B6676">Only the name is needed. Add the rest when you like.</p></div></div>
+</div>
+</section>
+
+<section id="features" style="padding: 56px 0">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 112px">
+<div style="text-align: center; max-width: 640px; margin: 0 auto -40px">
+<h2 style="margin: 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Everything in one calm place</h2>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: #4E5D7A">Pillo does a few things, and does them gently.</p>
+</div>
+
+<div class="row">
+<div class="txt">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #2A6FBF">TODAY</p>
+<h3 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em">Know what’s next, at a glance</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4E5D7A; max-width: 460px">Your next dose sits at the top with Take and Skip. Everything else for the day is listed underneath, with as-needed medicines ready to log.</p>
+<ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #17202B"><li>• One tap to take or skip</li><li>• Undo if you tap by mistake</li><li>• A quiet week strip to look back or ahead</li></ul>
+</div>
+<div class="pic"><img class="phone" src="../public/screens/today.png" alt="Today screen"></div>
+</div>
+
+<div class="row" style="flex-direction: row-reverse">
+<div class="txt">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #2A6FBF">ADD TO PILL BOX</p>
+<h3 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em">Add a medicine in about a minute</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4E5D7A; max-width: 460px">One question at a time: name, strength, form, when you take it, how it looks. Skip anything you don’t know yet.</p>
+<ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #17202B"><li>• Several strengths, and combinations like 2 × 200 mg</li><li>• A different amount at different times</li><li>• Pick a shape and colours so it looks like yours</li></ul>
+</div>
+<div class="pic" style="gap: 24px; align-items: flex-start"><img class="phone" src="../public/screens/add-name.png" alt="Add a medicine: What’s it called?" style="margin-top: 60px"><img class="phone" src="../public/screens/add-schedule.png" alt="Add a medicine: When do you take it?"></div>
+</div>
+
+<div class="row">
+<div class="txt">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #2A6FBF">PILL BOX</p>
+<h3 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em">Never run out by surprise</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4E5D7A; max-width: 460px">Pillo counts down as you log doses and lets you know when it’s time to refill. Group everything with your own labels.</p>
+<ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #17202B"><li>• Days left for each medicine</li><li>• A refill reminder at the number you choose</li><li>• Labels like Prescriptions and Supplements</li></ul>
+</div>
+<div class="pic"><img class="phone" src="../public/screens/pillbox.png" alt="Pill Box screen with stock bars"></div>
+</div>
+
+<div class="row" style="flex-direction: row-reverse">
+<div class="txt">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: .06em; color: #2A6FBF">HISTORY AND CHECK-INS</p>
+<h3 style="margin: 0; font-size: 36px; line-height: 1.12; font-weight: 800; letter-spacing: -0.025em">See your week, kindly</h3>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #4E5D7A; max-width: 460px">A calendar of what you took, with taken, skipped and missed shown by shape, not just colour. Add a 10-second check-in on mood, focus and sleep to see how you’re doing alongside it.</p>
+<ul style="margin: 22px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 16px; color: #17202B"><li>• Calendar and list views</li><li>• Check-ins only you can see</li><li>• Export everything as a CSV</li></ul>
+</div>
+<div class="pic" style="gap: 24px; align-items: flex-start"><img class="phone" src="../public/screens/history.png" alt="History screen with a week summary and calendar"><img class="phone" src="../public/screens/checkin.png" alt="Check-in sheet with mood, focus and sleep" style="margin-top: 60px"></div>
+</div>
+</div>
+</section>
+
+<section id="privacy" style="padding: 56px 0">
+<div class="wrap">
+<div style="background: #17202B; color: #FFFFFF; border-radius: 40px; padding: 56px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">
+<div style="flex: 1 1 340px; min-width: 0">
+<h2 style="margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Your health is personal. Pillo keeps it that way.</h2>
+<p style="margin: 16px 0 0; font-size: 17px; line-height: 1.55; color: #C9D2DE">No ads and no selling your data. Lock Pillo with Face ID, keep medicine names out of reminders, and delete everything whenever you want.</p>
+</div>
+<div style="flex: 1 1 380px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<div style="background: #222D3B; border-radius: 20px; padding: 18px 20px"><b style="font-size: 16px">Face ID lock</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #C9D2DE">Asks each time you open it.</p></div>
+<div style="background: #222D3B; border-radius: 20px; padding: 18px 20px"><b style="font-size: 16px">Quiet reminders</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #C9D2DE">No medicine names on your lock screen.</p></div>
+<div style="background: #222D3B; border-radius: 20px; padding: 18px 20px"><b style="font-size: 16px">Backup and sync</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #C9D2DE">Restore on a new iPhone.</p></div>
+<div style="background: #222D3B; border-radius: 20px; padding: 18px 20px"><b style="font-size: 16px">Yours to delete</b><p style="margin: 4px 0 0; font-size: 14px; line-height: 1.45; color: #C9D2DE">Export or erase it all, any time.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="get" style="padding: 56px 0 80px">
+<div class="wrap">
+<div style="background: linear-gradient(140deg, #D9E8F8 0%, #FFFFFF 58%, #EAF6F1 100%); border: 1px solid #E4E8EE; border-radius: 40px; padding: 56px 32px; text-align: center; display: flex; flex-direction: column; align-items: center">
+<img src="../public/characters/wave.png" alt="" aria-hidden="true" style="width: 220px; height: auto">
+<h2 style="margin: 12px 0 0; font-size: 44px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">Start your routine today</h2>
+<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: #4E5D7A; max-width: 520px">Medicines, vitamins and supplements, all in one simple app. Free to download.</p>
+<a href="#" style="margin-top: 28px; background: #17202B; color: #FFFFFF; text-decoration: none; font-weight: 700; font-size: 17px; padding: 16px 28px; border-radius: 16px">Download on the App Store</a>
+</div>
+</div>
+</section>
+
+<footer id="support" style="border-top: 1px solid #E4E8EE; background: #FFFFFF">
+<div class="wrap" style="padding-top: 40px; padding-bottom: 40px; display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; justify-content: space-between">
+<div style="max-width: 360px">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px"><img src="../public/pillo-logo-default.png" alt="" width="30" height="30" style="border-radius: 8px">Pillo</div>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: #5B6676">Pillo helps you keep a routine. It isn’t medical advice — talk to your doctor or pharmacist about your medicines.</p>
+</div>
+<div style="display: flex; gap: 48px; flex-wrap: wrap; font-size: 15px">
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; letter-spacing: .06em; color: #4E5D7A">APP</b><a href="#features" style="color: #17202B; text-decoration: none">Features</a><a href="#privacy" style="color: #17202B; text-decoration: none">Privacy</a><a href="#get" style="color: #17202B; text-decoration: none">Download</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; letter-spacing: .06em; color: #4E5D7A">HELP</b><a href="#/support" style="color: #17202B; text-decoration: none">Support</a><a href="#/privacy" style="color: #17202B; text-decoration: none">Privacy Policy</a><a href="#/terms" style="color: #17202B; text-decoration: none">Terms of Use</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><b style="font-size: 13px; letter-spacing: .06em; color: #4E5D7A">CONTACT</b><a href="mailto:pillo.app.support@gmail.com">pillo.app.support@gmail.com</a></div>
+</div>
+</div>
+<div class="wrap" style="padding-bottom: 32px; font-size: 13px; color: #5B6676">© 2026 Pillo</div>
+</footer>
+
+</div>
+</body></html>

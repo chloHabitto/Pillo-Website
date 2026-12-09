@@ -3,21 +3,15 @@ import "./styles.css";
 import Legal from "./pages/Legal";
 import { CONTACT_EMAIL, asset, routeFromHash, type Route } from "./site";
 
-const PILL_SVG = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
-    <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
-  </svg>
-);
-
 const LOGO_DEFAULT = asset("pillo-logo-default.png");
 const LOGO_DARK = asset("pillo-logo-dark.png");
 
 function Logo({ small = false, theme }: { small?: boolean; theme: "light" | "dark" }) {
+  const size = small ? 30 : 34;
   const src = theme === "dark" ? LOGO_DARK : LOGO_DEFAULT;
   return (
     <div className={small ? "footer-logo-icon" : "navbar-logo-icon"} aria-hidden>
-      <img src={src} alt="" className="logo-img" width={small ? 32 : 36} height={small ? 32 : 36} />
+      <img src={src} alt="" className="logo-img" width={size} height={size} />
     </div>
   );
 }
@@ -39,56 +33,27 @@ function MoonIcon() {
   );
 }
 
-function BarChartIcon() {
+function CheckLineIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <line x1="12" y1="20" x2="12" y2="10" />
-      <line x1="18" y1="20" x2="18" y2="4" />
-      <line x1="6" y1="20" x2="6" y2="16" />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M5 12.5l4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+function ShieldIcon() {
+  return (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />
     </svg>
   );
 }
 
 function ClockIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="10" />
-      <path d="M12 6v6l4 2" />
-    </svg>
-  );
-}
-
-function BellIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-      <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-    </svg>
-  );
-}
-
-function MailIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </svg>
-  );
-}
-
-function CopyIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
-      <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={16} height={16}>
-      <polyline points="20 6 9 17 4 12" />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
     </svg>
   );
 }
@@ -107,32 +72,86 @@ function ThemeToggle({ theme, onToggle, className = "" }: { theme: "light" | "da
 }
 
 const NAV_LINKS = [
-  { id: "home", label: "Home", href: "#home" },
   { id: "features", label: "Features", href: "#features" },
-  { id: "cta", label: "Get Started", href: "#cta" },
+  { id: "privacy", label: "Privacy", href: "#privacy" },
+  { id: "support", label: "Support", href: "#support" },
 ];
 
-const FEATURES = [
+const PROMISES = [
   {
-    icon: PILL_SVG,
-    title: "Your Daily Doses, Simplified",
-    desc: "See all your medications at a glance, organized by morning, afternoon, and evening schedules.",
+    icon: <CheckLineIcon />,
+    title: "No streaks, no guilt",
+    body: "Skipped is skipped, not failed. Tomorrow counts too.",
   },
   {
-    icon: <BarChartIcon />,
-    title: "Combine Any Pill Strengths",
-    desc: "Easily manage different dosages and combine pill strengths to match your prescription exactly.",
+    icon: <ShieldIcon />,
+    title: "Private by default",
+    body: "No ads, ever. Your data stays yours.",
   },
   {
     icon: <ClockIcon />,
-    title: "Track What You Have",
-    desc: "Keep a running inventory of your medications so you never run out unexpectedly.",
+    title: "Set up in a minute",
+    body: "Only the name is needed. Add the rest when you like.",
+  },
+];
+
+type Screen = { src: string; alt: string; down?: boolean };
+
+const FEATURES: {
+  eyebrow: string;
+  title: string;
+  body: string;
+  points: string[];
+  reverse?: boolean;
+  screens: Screen[];
+}[] = [
+  {
+    eyebrow: "TODAY",
+    title: "Know what’s next, at a glance",
+    body: "Your next dose sits at the top with Take and Skip. Everything else for the day is listed underneath, with as-needed medicines ready to log.",
+    points: ["One tap to take or skip", "Undo if you tap by mistake", "A quiet week strip to look back or ahead"],
+    screens: [{ src: "screens/today.png", alt: "Today screen" }],
   },
   {
-    icon: <BellIcon />,
-    title: "Never Miss a Dose",
-    desc: "Smart reminders that adapt to your schedule and keep you on track with your health routine.",
+    eyebrow: "ADD TO PILL BOX",
+    title: "Add a medicine in about a minute",
+    body: "One question at a time: name, strength, form, when you take it, how it looks. Skip anything you don’t know yet.",
+    points: [
+      "Several strengths, and combinations like 2 × 200 mg",
+      "A different amount at different times",
+      "Pick a shape and colours so it looks like yours",
+    ],
+    reverse: true,
+    screens: [
+      { src: "screens/add-name.png", alt: "Add a medicine: What’s it called?", down: true },
+      { src: "screens/add-schedule.png", alt: "Add a medicine: When do you take it?" },
+    ],
   },
+  {
+    eyebrow: "PILL BOX",
+    title: "Never run out by surprise",
+    body: "Pillo counts down as you log doses and lets you know when it’s time to refill. Group everything with your own labels.",
+    points: ["Days left for each medicine", "A refill reminder at the number you choose", "Labels like Prescriptions and Supplements"],
+    screens: [{ src: "screens/pillbox.png", alt: "Pill Box screen with stock bars" }],
+  },
+  {
+    eyebrow: "HISTORY AND CHECK-INS",
+    title: "See your week, kindly",
+    body: "A calendar of what you took, with taken, skipped and missed shown by shape, not just colour. Add a 10-second check-in on mood, focus and sleep to see how you’re doing alongside it.",
+    points: ["Calendar and list views", "Check-ins only you can see", "Export everything as a CSV"],
+    reverse: true,
+    screens: [
+      { src: "screens/history.png", alt: "History screen with a week summary and calendar" },
+      { src: "screens/checkin.png", alt: "Check-in sheet with mood, focus and sleep", down: true },
+    ],
+  },
+];
+
+const PRIVACY_POINTS = [
+  { title: "Face ID lock", body: "Asks each time you open it." },
+  { title: "Quiet reminders", body: "No medicine names on your lock screen." },
+  { title: "Backup and sync", body: "Restore on a new iPhone." },
+  { title: "Yours to delete", body: "Export or erase it all, any time." },
 ];
 
 function getTheme(): "light" | "dark" {
@@ -150,7 +169,6 @@ function setTheme(value: "light" | "dark") {
 export default function App() {
   const [theme, setThemeState] = useState<"light" | "dark">("light");
   const [activeSection, setActiveSection] = useState<string>("home");
-  const [emailCopied, setEmailCopied] = useState(false);
   const [route, setRoute] = useState<Route | null>(() => routeFromHash(window.location.hash));
 
   useEffect(() => {
@@ -170,28 +188,6 @@ export default function App() {
     if (id) document.getElementById(id)?.scrollIntoView();
   }, [route]);
 
-  const copyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setEmailCopied(true);
-      setTimeout(() => setEmailCopied(false), 2000);
-    } catch {
-      const ta = document.createElement("textarea");
-      ta.value = CONTACT_EMAIL;
-      ta.style.position = "fixed";
-      ta.style.opacity = "0";
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand("copy");
-        setEmailCopied(true);
-        setTimeout(() => setEmailCopied(false), 2000);
-      } finally {
-        document.body.removeChild(ta);
-      }
-    }
-  };
-
   useEffect(() => {
     const t = getTheme();
     setThemeState(t);
@@ -209,7 +205,7 @@ export default function App() {
       },
       { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
     );
-    ["home", "features", "cta"].forEach((id) => {
+    ["home", "features", "privacy", "cta", "support"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
@@ -251,6 +247,8 @@ export default function App() {
     setTheme(next);
   };
 
+  const closeMenu = () => setMenuOpen(false);
+
   return (
     <>
       <header className="navbar">
@@ -259,7 +257,7 @@ export default function App() {
             <Logo theme={theme} />
             Pillo
           </a>
-          <nav className="navbar-links">
+          <nav className="navbar-links" aria-label="Main">
             {NAV_LINKS.map(({ id, label, href }) => (
               <a key={id} href={href} className={!route && activeSection === id ? "active" : undefined}>
                 {label}
@@ -268,7 +266,7 @@ export default function App() {
           </nav>
           <div className="navbar-actions">
             <ThemeToggle theme={theme} onToggle={toggleTheme} className="navbar-theme-desktop" />
-            <a href="#cta" className="navbar-download" onClick={() => setMenuOpen(false)}>
+            <a href="#get" className="navbar-download" onClick={closeMenu}>
               Download
             </a>
             <button
@@ -288,7 +286,7 @@ export default function App() {
         </div>
       </header>
 
-      <div className={`mobile-menu-backdrop${menuOpen ? " open" : ""}`} aria-hidden onClick={() => setMenuOpen(false)} />
+      <div className={`mobile-menu-backdrop${menuOpen ? " open" : ""}`} aria-hidden onClick={closeMenu} />
       <div id="mobile-menu" ref={menuRef} className={`mobile-menu${menuOpen ? " open" : ""}`} aria-hidden={!menuOpen}>
         <div className="container">
           <nav className="mobile-menu-links" aria-label="Main">
@@ -297,7 +295,7 @@ export default function App() {
                 key={id}
                 href={href}
                 className={!route && activeSection === id ? "active" : undefined}
-                onClick={() => setMenuOpen(false)}
+                onClick={closeMenu}
               >
                 {label}
               </a>
@@ -307,7 +305,7 @@ export default function App() {
             <span>{theme === "light" ? "Light mode" : "Dark mode"}</span>
             <ThemeToggle theme={theme} onToggle={toggleTheme} />
           </div>
-          <a href="#cta" className="mobile-menu-download" onClick={() => setMenuOpen(false)}>
+          <a href="#get" className="mobile-menu-download" onClick={closeMenu}>
             Download
           </a>
         </div>
@@ -317,120 +315,160 @@ export default function App() {
         {route ? (
           <Legal route={route} />
         ) : (
-        <>
-        <section id="home" className="hero">
-          <div className="container">
-            <div>
-              <div className="hero-badge">
-                <span className="hero-badge-dot" aria-hidden />
-                Your daily health companion
-              </div>
-              <h1 className="hero-title">
-                Your Daily Doses, <strong>Simplified</strong>
-              </h1>
-              <p className="hero-subtitle">
-                Never miss a dose again. Pillo helps you track medications, combine pill strengths, and stay on top of your health — effortlessly.
-              </p>
-              <div className="hero-buttons">
-                <a href="#cta" className="hero-btn-primary">
-                  Download Free
-                </a>
-                <a href="#features" className="hero-btn-secondary">
-                  Learn More
-                </a>
-              </div>
-            </div>
-            <div className="hero-mockup-wrap">
-              <div className="hero-mockup">
-                <img src={asset("Home-screen.png")} alt="Pillo app home screen" className="hero-mockup-img" />
-              </div>
-              <div className="hero-mascot" aria-hidden>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" width={40} height={40}>
-                  <path d="M12 4a4 4 0 0 1 4 4v8a4 4 0 0 1-8 0V8a4 4 0 0 1 4-4Z" />
-                  <path d="M12 4a4 4 0 0 0-4 4v8a4 4 0 0 0 8 0V8a4 4 0 0 0-4-4Z" />
-                </svg>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section id="features" className="features">
-          <div className="container">
-            <div className="features-header">
-              <h2 className="features-title">
-                Everything you need to <strong>stay healthy</strong>
-              </h2>
-              <p className="features-subtitle">
-                Simple, powerful tools designed to make medication management stress-free.
-              </p>
-            </div>
-            <div className="features-grid">
-              {FEATURES.map((f) => (
-                <article key={f.title} className="feature-card">
-                  <div className="feature-icon">{f.icon}</div>
-                  <h3 className="feature-title">{f.title}</h3>
-                  <p className="feature-desc">{f.desc}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section id="cta" className="cta">
-          <div className="container">
-            <div className="cta-card">
-              <div className="cta-deco cta-deco-1" aria-hidden />
-              <div className="cta-deco cta-deco-2" aria-hidden />
-              <div className="cta-content">
-                <div className="cta-icon cta-icon-logo">
-                  <img src={theme === "dark" ? LOGO_DARK : LOGO_DEFAULT} alt="" width={40} height={40} />
+          <>
+            <section id="home" className="hero">
+              <div className="container">
+                <div className="hero-card">
+                  <div className="txt hero-copy">
+                    <p className="eyebrow hero-eyebrow">FOR MEDICINES AND VITAMINS</p>
+                    <h1 className="hero-title">
+                      Your daily doses,
+                      <br />
+                      made simple.
+                    </h1>
+                    <p className="hero-subtitle">
+                      See what to take today, log a dose in one tap, and keep everything you take in one calm place. With a few friendly faces along the way.
+                    </p>
+                    <div className="hero-actions">
+                      <a href="#get" className="btn btn-primary">
+                        Download on the App Store
+                      </a>
+                      <a href="#features" className="btn btn-secondary">
+                        See how it works
+                      </a>
+                    </div>
+                    <p className="hero-caption">Free to download · iPhone</p>
+                  </div>
+                  <div className="pic hero-pic">
+                    <img
+                      className="phone phone-hero"
+                      src={asset("screens/today.png")}
+                      alt="Pillo Today screen: Up next card with Take and Skip, then the rest of today"
+                    />
+                    <img className="hero-cast" src={asset("characters/cast.png")} alt="" aria-hidden="true" />
+                  </div>
                 </div>
-                <h2 className="cta-title">Start tracking today</h2>
-                <p className="cta-subtitle">
-                  Everything you need to stay on your medication routine, in one simple app. Free to download, easy to use.
-                </p>
-                <a href="#" className="cta-btn">
-                  Get Pillo Free
-                </a>
               </div>
-            </div>
-          </div>
-        </section>
+            </section>
 
-        </>
+            <section className="promises" aria-label="Promises">
+              <div className="container">
+                <div className="promise-grid">
+                  {PROMISES.map((item) => (
+                    <article key={item.title} className="promise">
+                      {item.icon}
+                      <div>
+                        <p className="promise-title">{item.title}</p>
+                        <p>{item.body}</p>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="features" className="features">
+              <div className="container features-stack">
+                <div className="features-intro">
+                  <h2>Everything in one calm place</h2>
+                  <p>Pillo does a few things, and does them gently.</p>
+                </div>
+                {FEATURES.map((feature) => (
+                  <div key={feature.eyebrow} className={feature.reverse ? "feature-row reverse" : "feature-row"}>
+                    <div className="txt">
+                      <p className="eyebrow">{feature.eyebrow}</p>
+                      <h3>{feature.title}</h3>
+                      <p className="lede">{feature.body}</p>
+                      <ul className="points">
+                        {feature.points.map((point) => (
+                          <li key={point}>{point}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className={feature.screens.length > 1 ? "pic phones" : "pic"}>
+                      {feature.screens.map((screen) => (
+                        <img
+                          key={screen.src}
+                          className={screen.down ? "phone phone-down" : "phone"}
+                          src={asset(screen.src)}
+                          alt={screen.alt}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="privacy" className="privacy">
+              <div className="container">
+                <div className="privacy-card">
+                  <div className="privacy-copy">
+                    <h2>Your health is personal. Pillo keeps it that way.</h2>
+                    <p>
+                      No ads and no selling your data. Lock Pillo with Face ID, keep medicine names out of reminders, and delete everything whenever you want.
+                    </p>
+                  </div>
+                  <div className="privacy-grid">
+                    {PRIVACY_POINTS.map((item) => (
+                      <article key={item.title} className="privacy-item">
+                        <p className="privacy-item-title">{item.title}</p>
+                        <p>{item.body}</p>
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="cta" className="cta">
+              <div className="container">
+                <div className="cta-card" id="get">
+                  <img src={asset("characters/wave.png")} alt="" aria-hidden="true" />
+                  <h2>Start your routine today</h2>
+                  <p>Medicines, vitamins and supplements, all in one simple app. Free to download.</p>
+                  <a href="#" className="btn btn-dark">
+                    Download on the App Store
+                  </a>
+                </div>
+              </div>
+            </section>
+          </>
         )}
 
-        <footer className="footer">
-          <div className="container">
-            <a href="#home" className="footer-logo" aria-label="Pillo home">
-              <Logo small theme={theme} />
-              Pillo
-            </a>
-            <div className="footer-links">
-              <nav className="footer-nav" aria-label="Legal and support">
-                <a href="#/terms">Terms of Use</a>
-                <a href="#/privacy">Privacy Policy</a>
-                <a href="#/support">Support</a>
+        <footer id="support" className="footer">
+          <div className="container footer-main">
+            <div className="footer-brand">
+              <a href="#home" className="footer-logo" aria-label="Pillo home">
+                <Logo small theme={theme} />
+                Pillo
+              </a>
+              <p>
+                Pillo helps you keep a routine. It isn’t medical advice — talk to your doctor or pharmacist about your medicines.
+              </p>
+            </div>
+            <div className="footer-cols">
+              <nav className="footer-col" aria-label="App">
+                <p className="footer-label">APP</p>
+                <a href="#features">Features</a>
+                <a href="#privacy">Privacy</a>
+                <a href="#get">Download</a>
               </nav>
-              <div className="footer-email">
-                <span className="footer-email-icon" aria-hidden>
-                  <MailIcon />
-                </span>
-                <span className="footer-email-label">Email:</span>
-                <a className="footer-email-text" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                <button
-                  type="button"
-                  className={`footer-email-copy ${emailCopied ? "copied" : ""}`}
-                  onClick={copyEmail}
-                  aria-label="Copy email address"
-                  title={emailCopied ? "Copied!" : "Copy email"}
-                >
-                  {emailCopied ? <CheckIcon /> : <CopyIcon />}
-                </button>
+              <nav className="footer-col" aria-label="Help">
+                <p className="footer-label">HELP</p>
+                <a href="#/support">Support</a>
+                <a href="#/privacy">Privacy Policy</a>
+                <a href="#/terms">Terms of Use</a>
+              </nav>
+              <div className="footer-col">
+                <p className="footer-label">CONTACT</p>
+                <a className="footer-mail" href={`mailto:${CONTACT_EMAIL}`}>
+                  {CONTACT_EMAIL}
+                </a>
               </div>
             </div>
-            <p className="footer-copy">© 2026 Pillo. Your health, simplified.</p>
           </div>
+          <div className="container footer-copy">© 2026 Pillo</div>
         </footer>
       </main>
     </>
