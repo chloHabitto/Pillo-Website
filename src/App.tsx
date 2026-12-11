@@ -148,8 +148,8 @@ const FEATURES: {
 ];
 
 const PRIVACY_POINTS = [
-  { title: "Face ID lock", body: "Asks each time you open it." },
-  { title: "Quiet reminders", body: "No medicine names on your lock screen." },
+  { title: "No ads, ever", body: "Nothing to sell, nobody watching." },
+  { title: "Sign in with Apple", body: "No new password to remember." },
   { title: "Backup and sync", body: "Restore on a new iPhone." },
   { title: "Yours to delete", body: "Export or erase it all, any time." },
 ];
@@ -406,7 +406,7 @@ export default function App() {
                   <div className="privacy-copy">
                     <h2>Your health is personal. Pillo keeps it that way.</h2>
                     <p>
-                      No ads and no selling your data. Lock Pillo with Face ID, keep medicine names out of reminders, and delete everything whenever you want.
+                      No ads and no selling your data. Back it up to your account, export it as a CSV, and delete everything whenever you want.
                     </p>
                   </div>
                   <div className="privacy-grid">
